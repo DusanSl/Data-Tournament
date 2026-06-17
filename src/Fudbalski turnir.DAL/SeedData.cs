@@ -73,23 +73,13 @@ namespace FudbalskiTurnir.DAL
                 new Klub { ImeKluba = "PSV Eindhoven", GodinaOsnivanja = 1913, RankingTima = 21, Stadion = "Philips Stadion", BrojIgraca = 24, BrojOsvojenihTitula = 1 },
                 new Klub { ImeKluba = "Newcastle", GodinaOsnivanja = 1892, RankingTima = 17, Stadion = "St James' Park", BrojIgraca = 25, BrojOsvojenihTitula = 0 },
                 new Klub { ImeKluba = "Leipzig", GodinaOsnivanja = 2009, RankingTima = 19, Stadion = "Red Bull Arena", BrojIgraca = 24, BrojOsvojenihTitula = 0 },
-                new Klub { ImeKluba = "Copenhagen", GodinaOsnivanja = 1992, RankingTima = 42, Stadion = "Parken", BrojIgraca = 23, BrojOsvojenihTitula = 0 }
-            };
-
-            var le = new List<Klub> {
-                new Klub { ImeKluba = "Sevilla", GodinaOsnivanja = 1890, RankingTima = 14, Stadion = "Pizjuán", BrojIgraca = 25, BrojOsvojenihTitula = 7 },
-                new Klub { ImeKluba = "Porto", GodinaOsnivanja = 1893, RankingTima = 15, Stadion = "Dragão", BrojIgraca = 25, BrojOsvojenihTitula = 2 },
-                new Klub { ImeKluba = "AS Roma", GodinaOsnivanja = 1927, RankingTima = 12, Stadion = "Olimpico", BrojIgraca = 26, BrojOsvojenihTitula = 0 },
-                new Klub { ImeKluba = "Lyon", GodinaOsnivanja = 1950, RankingTima = 22, Stadion = "Groupama", BrojIgraca = 24, BrojOsvojenihTitula = 0 }
-            };
+                };
 
             context.Klub.AddRange(ls);
-            context.Klub.AddRange(le);
             await context.SaveChangesAsync();
 
             var t1 = new Turnir { NazivTurnira = "Liga Šampiona", Lokacija = "EU", DatumPocetka = new DateTime(2025, 9, 15), TipTurnira = "Internacionalni", Sponzori = new List<Sponzor> { s1, s3 }, Klubovi = ls };
-            var t2 = new Turnir { NazivTurnira = "Europa League", Lokacija = "EU", DatumPocetka = new DateTime(2025, 9, 20), TipTurnira = "Internacionalni", Sponzori = new List<Sponzor> { s2 }, Klubovi = le };
-            context.Turnir.AddRange(t1, t2);
+            context.Turnir.Add(t1);
             await context.SaveChangesAsync();
 
             context.Menadzer.AddRange(
@@ -105,13 +95,6 @@ namespace FudbalskiTurnir.DAL
             );
 
             context.Utakmica.AddRange(
-                new Utakmica { TurnirID = t2.TurnirID, Datum = new DateTime(2025, 9, 20), Mesto = "Sevilja", PrviKlubNaziv = "Sevilla", DrugiKlubNaziv = "AS Roma", Kolo = "Grupna faza", Grupa = "C", PrviKlubGolovi = 1, DrugiKlubGolovi = 1 },
-                new Utakmica { TurnirID = t2.TurnirID, Datum = new DateTime(2025, 9, 20), Mesto = "Porto", PrviKlubNaziv = "Porto", DrugiKlubNaziv = "Lyon", Kolo = "Grupna faza", Grupa = "C", PrviKlubGolovi = 2, DrugiKlubGolovi = 0 },
-                new Utakmica { TurnirID = t2.TurnirID, Datum = new DateTime(2025, 10, 05), Mesto = "Rim", PrviKlubNaziv = "AS Roma", DrugiKlubNaziv = "Porto", Kolo = "Grupna faza", Grupa = "C", PrviKlubGolovi = 0, DrugiKlubGolovi = 0 },
-                new Utakmica { TurnirID = t2.TurnirID, Datum = new DateTime(2025, 10, 05), Mesto = "Lion", PrviKlubNaziv = "Lyon", DrugiKlubNaziv = "Sevilla", Kolo = "Grupna faza", Grupa = "C", PrviKlubGolovi = 1, DrugiKlubGolovi = 2 },
-                new Utakmica { TurnirID = t2.TurnirID, Datum = new DateTime(2025, 10, 20), Mesto = "Sevilja", PrviKlubNaziv = "Sevilla", DrugiKlubNaziv = "Porto", Kolo = "Grupna faza", Grupa = "C", PrviKlubGolovi = 3, DrugiKlubGolovi = 2 },
-                new Utakmica { TurnirID = t2.TurnirID, Datum = new DateTime(2025, 10, 20), Mesto = "Rim", PrviKlubNaziv = "AS Roma", DrugiKlubNaziv = "Lyon", Kolo = "Grupna faza", Grupa = "C", PrviKlubGolovi = 2, DrugiKlubGolovi = 1 },
-
                 new Utakmica { TurnirID = t1.TurnirID, Datum = new DateTime(2025, 9, 15), Mesto = "Madrid", PrviKlubNaziv = "Real Madrid", DrugiKlubNaziv = "Napoli", Kolo = "Grupna faza", Grupa = "A", PrviKlubGolovi = 2, DrugiKlubGolovi = 1 },
                 new Utakmica { TurnirID = t1.TurnirID, Datum = new DateTime(2025, 9, 15), Mesto = "Roterdam", PrviKlubNaziv = "Feyenoord", DrugiKlubNaziv = "Celtic", Kolo = "Grupna faza", Grupa = "A", PrviKlubGolovi = 1, DrugiKlubGolovi = 1 },
                 new Utakmica { TurnirID = t1.TurnirID, Datum = new DateTime(2025, 9, 30), Mesto = "Napulj", PrviKlubNaziv = "Napoli", DrugiKlubNaziv = "Feyenoord", Kolo = "Grupna faza", Grupa = "A", PrviKlubGolovi = 2, DrugiKlubGolovi = 2 },
