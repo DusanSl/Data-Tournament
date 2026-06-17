@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-[Authorize(Roles = "Admin,User")]
+[AllowAnonymous]
 public class StandingsController : Controller
 {
     private readonly ITurnirService _turnirService;

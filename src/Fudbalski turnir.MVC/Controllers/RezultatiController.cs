@@ -3,7 +3,7 @@ using FudbalskiTurnir.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-[Authorize(Roles = "User,Admin")]
+[AllowAnonymous]
 public class RezultatiController : Controller
 {
     private readonly IUtakmiceService _utakmiceService;
