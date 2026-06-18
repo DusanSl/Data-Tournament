@@ -72,9 +72,12 @@ for testing performance
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+
+    var db = services.GetRequiredService<ApplicationDbContext>();
+    db.Database.Migrate();
+
     var userManager = services.GetRequiredService<UserManager<User>>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-
     await SeedData.Initialize(services, userManager, roleManager);
 }
 

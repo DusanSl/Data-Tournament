@@ -37,7 +37,7 @@ namespace Fudbalski_turnir.Controllers
         }
 
         // GET: Klubovi/Details/5
-        [Authorize(Roles = "Admin, User")]
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var k = await _kluboviService.GetKlubByIdAsync(id);
