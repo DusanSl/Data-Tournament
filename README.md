@@ -1,6 +1,6 @@
-## Fudbalski Turnir web app
+## Data Tournament
 
-**Fudbalski Turnir** is a professional tournament management system built with **ASP.NET Core 8.0**. The application provides a comprehensive solution for managing football clubs, match results, dynamic group standings, and tournament brackets.
+**Data Tournament** is a professional tournament management system built with **ASP.NET Core 8.0**. The application provides a comprehensive solution for managing football clubs, match results, dynamic group standings, and tournament brackets.
 
 ### Tech Stack
 
@@ -62,7 +62,7 @@ Moving from a monolithic approach to an **N-Tier structure** significantly impro
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/DusanSl/Fudbalski-Turnir-ASP.NET
+git clone https://github.com/DusanSl/Data-Tournament
 
 ```
 
@@ -97,11 +97,11 @@ Full license: [LICENSE](LICENSE.txt) | [CC BY-NC-SA 4.0](https://creativecommons
 
 **What this means:**
 
-- **Share** — You can view and fork this repository
-- **Adapt** — You can modify the code for educational purposes
-- **Attribution** — You must give appropriate credit and link to this repository
-- **NonCommercial** — You may not use this work for commercial purposes without permission
-- **ShareAlike** — Modified versions must use the same license
+- **Share** - You can view and fork this repository
+- **Adapt** - You can modify the code for educational purposes
+- **Attribution** - You must give appropriate credit and link to this repository
+- **NonCommercial** - You may not use this work for commercial purposes without permission
+- **ShareAlike** - Modified versions must use the same license
 
 **Copyright © 2026 Dušan Slankamenac**
 
