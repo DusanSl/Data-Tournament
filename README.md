@@ -1,12 +1,14 @@
 ## Data Tournament
 
-**Data Tournament** is a professional tournament management system built with **ASP.NET Core 8.0**. The application provides a comprehensive solution for managing football clubs, match results, dynamic group standings, and tournament brackets.
+**Data Tournament** is a professional tournament management system built with **ASP.NET Core 10.0**. The application provides a comprehensive solution for managing football clubs, match results, dynamic group standings, and tournament brackets.
+
+**Author:** [Dušan Slankamenac](https://dusan-slankamenac.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/dusan-slankamenac/)
 
 ### Tech Stack
 
 | Layer | Technologies |
 | --- | --- |
-| **Backend** | .NET 8.0 (C#) |
+| **Backend** | .NET 10.0 (C#) |
 | **Architecture** | **MVC** with BLL and DAL layers |
 | **Database** | MSSQL Server with **Entity Framework Core** |
 | **Frontend** | **Razor Pages, Bootstrap 5, CSS3 Animations & HTML** |
@@ -67,10 +69,13 @@ git clone https://github.com/DusanSl/Data-Tournament
 ```
 
 2. **Configure the Database:**
-Update the connection string in `appsettings.json`, then run the following in the Package Manager Console:
+Keep credentials out of `appsettings.json` — provide the connection string via User Secrets (local development) or an environment variable / `appsettings.Production.json` (deployed):
 ```powershell
-Update-Database
-
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your-connection-string>" --project "src/Fudbalski turnir.MVC/FudbalskiTurnir.MVC.csproj"
+```
+Then apply migrations, either with `Update-Database` in the Package Manager Console or:
+```powershell
+dotnet ef database update --project "src/Fudbalski turnir.DAL/FudbalskiTurnir.DAL.csproj" --startup-project "src/Fudbalski turnir.MVC/FudbalskiTurnir.MVC.csproj"
 ```
 
 3. **Run the App:**
@@ -80,12 +85,28 @@ dotnet run
 
 ```
 
-### Demo (Admin Access)
-After setting up the database, you can use these credentials to access the administrative features:
+### Configuration & Security
+Deployment-sensitive switches live in configuration and are **off by default** in `appsettings.json`, enabled in `appsettings.Development.json`:
+
+| Setting | Default (Production) | Purpose |
+| :--- | :--- | :--- |
+| `Database:MigrateOnStartup` | `false` | Apply EF migrations automatically at startup. For production run `dotnet ef database update` against the target database before deploying. |
+| `Database:SeedDemoUsers` | `false` | Create the demo accounts (`admin@football.com`, `marko.markovic@gmail.com`) below. |
+| `Identity:EnableRegistration` | `false` | Allow public self-registration (`/Identity/Account/Register` returns 404 and the links are hidden when disabled). |
+
+Built-in protections: account lockout (5 failed attempts → 15 min lock), per-IP rate limiting on sign-in/registration (10 requests/min → `429`), `Secure`/`HttpOnly` auth and antiforgery cookies, HTTPS redirection + HSTS in production, and baseline security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, minimal CSP).
+
+For a production deployment provide `ConnectionStrings:DefaultConnection` via `appsettings.Production.json` (git-ignored) or the `ConnectionStrings__DefaultConnection` environment variable, and never reuse the demo credentials below.
+
+### Demo (Development only)
+When `Database:SeedDemoUsers` is enabled (Development), these credentials are seeded for testing the administrative features:
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
 | **Administrator** | `admin@football.com` | `Admin123!` |
+| **User** | `marko.markovic@gmail.com` | `User123!` |
+
+Change or remove these accounts before exposing any environment publicly.
 
 ## License
 

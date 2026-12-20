@@ -7,29 +7,32 @@ namespace FudbalskiTurnir.DAL
 {
     public static class SeedData
     {
-        public static async Task Initialize(IServiceProvider serviceProvider, UserManager<User> userManager, RoleManager<IdentityRole> roleManager)
+        public static async Task Initialize(IServiceProvider serviceProvider, UserManager<User> userManager, RoleManager<IdentityRole> roleManager, bool seedDemoUsers = false)
         {
             var context = serviceProvider.GetRequiredService<ApplicationDbContext>();
 
             string[] roles = { "Admin", "User" };
             foreach (var r in roles) if (!await roleManager.RoleExistsAsync(r)) await roleManager.CreateAsync(new IdentityRole(r));
 
-            if (await userManager.FindByEmailAsync("admin@football.com") == null)
+            if (seedDemoUsers)
             {
-                var admin = new User { UserName = "admin@football.com", Email = "admin@football.com", EmailConfirmed = true };
-                await userManager.CreateAsync(admin, "Admin123!");
-                await userManager.AddToRoleAsync(admin, "Admin");
-            }
-            if (await userManager.FindByEmailAsync("marko.markovic@gmail.com") == null)
-            {
-                var regularUser = new User
+                if (await userManager.FindByEmailAsync("admin@football.com") == null)
                 {
-                    UserName = "marko.markovic@gmail.com",
-                    Email = "marko.markovic@gmail.com",
-                    EmailConfirmed = true
-                };
-                await userManager.CreateAsync(regularUser, "User123!");
-                await userManager.AddToRoleAsync(regularUser, "User");
+                    var admin = new User { UserName = "admin@football.com", Email = "admin@football.com", EmailConfirmed = true };
+                    await userManager.CreateAsync(admin, "Admin123!");
+                    await userManager.AddToRoleAsync(admin, "Admin");
+                }
+                if (await userManager.FindByEmailAsync("marko.markovic@gmail.com") == null)
+                {
+                    var regularUser = new User
+                    {
+                        UserName = "marko.markovic@gmail.com",
+                        Email = "marko.markovic@gmail.com",
+                        EmailConfirmed = true
+                    };
+                    await userManager.CreateAsync(regularUser, "User123!");
+                    await userManager.AddToRoleAsync(regularUser, "User");
+                }
             }
 
             if (context.Turnir.Any()) return;
