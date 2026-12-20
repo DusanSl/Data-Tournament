@@ -1,6 +1,7 @@
 ﻿@using FudbalskiTurnir.BLL.DTOs
 @using FudbalskiTurnir.BLL.Interfaces 
 @inject IUserService UserService
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
 <ul class="navbar-nav align-items-lg-center">
     @if (User.Identity?.IsAuthenticated == true)
@@ -23,12 +24,15 @@
     }
     else
     {
-        <li class="nav-item">
-            <a class="btn btn-light btn-shadow btn-sm rounded-pill px-4 me-lg-2 mb-2 mb-lg-0 shadow fs-6"
-               asp-area="Identity" asp-page="/Account/Register">
-                Registracija
-            </a>
-        </li>
+        @if (Configuration.GetValue<bool>("Identity:EnableRegistration"))
+        {
+            <li class="nav-item">
+                <a class="btn btn-light btn-shadow btn-sm rounded-pill px-4 me-lg-2 mb-2 mb-lg-0 shadow fs-6"
+                   asp-area="Identity" asp-page="/Account/Register">
+                    Registracija
+                </a>
+            </li>
+        }
         <li class="nav-item">
             <a class="btn btn-primary btn-sm rounded-pill px-4 text-white shadow fs-6"
                asp-area="Identity" asp-page="/Account/Login">

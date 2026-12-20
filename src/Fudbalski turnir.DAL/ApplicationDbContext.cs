@@ -19,6 +19,10 @@ namespace FudbalskiTurnir.DAL
                 .WithMany(u => u.Klubovi)
                 .UsingEntity(j => j.ToTable("Igra"));
 
+            modelBuilder.Entity<Sponzor>()
+                .Property(s => s.VrednostSponzora)
+                .HasPrecision(18, 2);
+
             modelBuilder.Entity<Turnir>()
                 .HasMany(t => t.Sponzori)
                 .WithMany(s => s.Turniri)

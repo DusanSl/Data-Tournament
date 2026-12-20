@@ -38,7 +38,7 @@ namespace Fudbalski_turnir.Controllers
         }
 
         // GET: Turniri/Details/5
-        [Authorize(Roles = "Admin, Users")]
+        [Authorize(Roles = "Admin, User")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
